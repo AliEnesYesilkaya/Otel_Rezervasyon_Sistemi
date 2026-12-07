@@ -1,0 +1,244 @@
+# Kullanım Senaryoları
+
+## 1. Giriş
+
+Bu doküman, Otel Rezervasyon ve Konaklama Yönetim Sistemi kullanıcılarının sistem üzerinden gerçekleştirebileceği işlemleri ve bu işlemlerin adımlarını açıklamaktadır.
+
+Kullanım senaryoları, kullanıcılar ile sistem arasındaki etkileşimleri tanımlar ve yazılım geliştirme sürecinde işlevlerin doğru şekilde uygulanmasına yardımcı olur.
+
+## 2. Aktörler
+
+Sistemde üç temel aktör bulunmaktadır.
+
+| Aktör | Açıklama |
+|---|---|
+| Misafir | Oda arama, rezervasyon ve konaklama geçmişi işlemlerini gerçekleştirir. |
+| Resepsiyon Personeli | Misafir giriş, çıkış, ek hizmet ve ödeme işlemlerini gerçekleştirir. |
+| Yönetici | Otel kaynaklarını, personeli ve raporları yönetir. |
+
+## 3. Misafir Kullanım Senaryoları
+
+### UC-01: Sisteme Kayıt Olma
+
+**Aktör:** Misafir
+
+**Ön Koşul:** Kullanıcı daha önce aynı hesap bilgileriyle kayıt olmamış olmalıdır.
+
+**Temel Akış:**
+1. Misafir kayıt ekranını açar.
+2. Ad, soyad, e-posta, telefon ve parola bilgilerini girer.
+3. Sistem girilen bilgileri kontrol eder.
+4. Sistem yeni kullanıcı ve misafir kayıtlarını oluşturur.
+5. Kayıt işleminin başarılı olduğu kullanıcıya bildirilir.
+
+**Alternatif Akış:**
+- E-posta adresi daha önce kullanılmışsa sistem kayıt işlemini reddeder.
+- Zorunlu alanlardan biri eksikse kullanıcı uyarılır.
+
+### UC-02: Sisteme Giriş Yapma
+
+**Aktör:** Misafir, Resepsiyon Personeli, Yönetici
+
+**Ön Koşul:** Kullanıcının sistemde kayıtlı bir hesabı bulunmalıdır.
+
+**Temel Akış:**
+1. Kullanıcı giriş ekranını açar.
+2. E-posta ve parola bilgilerini girer.
+3. Sistem kullanıcı bilgilerini doğrular.
+4. Sistem kullanıcının rolünü belirler.
+5. Kullanıcıya rolüne uygun erişim sağlanır.
+
+**Alternatif Akış:**
+- Hatalı giriş bilgilerinde erişim reddedilir.
+- Yetkisiz veya pasif hesapların girişine izin verilmez.
+
+### UC-03: Boş Oda Arama
+
+**Aktör:** Misafir
+
+**Ön Koşul:** Misafir sisteme giriş yapmış olmalıdır.
+
+**Temel Akış:**
+1. Misafir oda arama ekranını açar.
+2. Giriş ve çıkış tarihlerini seçer.
+3. İstediği oda tipini seçer.
+4. Kişi sayısını belirtir.
+5. Sistem uygun odaları sorgular.
+6. Uygun odalar ve gecelik fiyat bilgileri listelenir.
+
+**Alternatif Akış:**
+- Tarihler geçersizse sistem uyarı verir.
+- Uygun oda bulunamazsa kullanıcı bilgilendirilir.
+
+### UC-04: Rezervasyon Oluşturma
+
+**Aktör:** Misafir
+
+**Ön Koşul:** Misafir giriş yapmış ve uygun bir oda seçmiş olmalıdır.
+
+**Temel Akış:**
+1. Misafir uygun odalardan birini seçer.
+2. Giriş ve çıkış tarihlerini onaylar.
+3. Kişi sayısını belirtir.
+4. Sistem oda uygunluğunu tekrar kontrol eder.
+5. Rezervasyon kaydı oluşturulur.
+6. Rezervasyon numarası kullanıcıya gösterilir.
+
+**Alternatif Akış:**
+- Seçilen oda başka bir kullanıcı tarafından aynı tarih aralığında rezerve edilmişse işlem reddedilir.
+- Oda uygun değilse kullanıcıdan başka oda seçmesi istenir.
+
+### UC-05: Rezervasyon İptal Etme
+
+**Aktör:** Misafir
+
+**Ön Koşul:** Misafirin iptal edilebilir durumda bir rezervasyonu bulunmalıdır.
+
+**Temel Akış:**
+1. Misafir rezervasyonlarını görüntüler.
+2. İptal etmek istediği rezervasyonu seçer.
+3. İptal işlemini onaylar.
+4. Sistem rezervasyon durumunu İptal olarak günceller.
+5. İşlem sonucu kullanıcıya bildirilir.
+
+**Alternatif Akış:**
+- Tamamlanmış veya iptal edilebilir durumda olmayan rezervasyonlar iptal edilemez.
+
+### UC-06: Geçmiş Konaklamaları Görüntüleme
+
+**Aktör:** Misafir
+
+**Ön Koşul:** Misafirin daha önce konaklama kaydı bulunmalıdır.
+
+**Temel Akış:**
+1. Misafir geçmiş konaklamalar ekranını açar.
+2. Sistem misafire ait konaklama kayıtlarını getirir.
+3. Konaklama tarihleri ve ilgili bilgiler listelenir.
+
+## 4. Resepsiyon Kullanım Senaryoları
+
+### UC-07: Check-in İşlemi
+
+**Aktör:** Resepsiyon Personeli
+
+**Ön Koşul:** Onaylı bir rezervasyon bulunmalı ve oda giriş için uygun olmalıdır.
+
+**Temel Akış:**
+1. Resepsiyon günlük giriş listesini açar.
+2. İlgili misafirin rezervasyonunu seçer.
+3. Misafir ve rezervasyon bilgilerini kontrol eder.
+4. Check-in işlemini gerçekleştirir.
+5. Sistem konaklama kaydını oluşturur.
+6. Oda durumunu Dolu olarak günceller.
+
+**Alternatif Akış:**
+- Rezervasyon bulunamazsa işlem gerçekleştirilemez.
+- Oda bakımda veya temizlikteyse giriş işlemi tamamlanamaz.
+
+### UC-08: Konaklamaya Ek Hizmet Ekleme
+
+**Aktör:** Resepsiyon Personeli
+
+**Ön Koşul:** Misafirin aktif bir konaklama kaydı bulunmalıdır.
+
+**Temel Akış:**
+1. Resepsiyon aktif konaklamayı seçer.
+2. Ek hizmet listesini açar.
+3. Eklenecek hizmeti seçer.
+4. Hizmet adedini belirtir.
+5. Sistem hizmet kaydını oluşturur.
+6. Hizmet bedeli konaklama hesabına eklenir.
+
+**Alternatif Akış:**
+- Aktif konaklama bulunamazsa hizmet eklenemez.
+- Geçersiz adet girilirse işlem reddedilir.
+
+### UC-09: Check-out ve Ödeme İşlemi
+
+**Aktör:** Resepsiyon Personeli
+
+**Ön Koşul:** Misafirin aktif bir konaklama kaydı bulunmalıdır.
+
+**Temel Akış:**
+1. Resepsiyon aktif konaklamayı seçer.
+2. Sistem konaklanan gece sayısını hesaplar.
+3. Her gece için ilgili sezon fiyatını belirler.
+4. Ek hizmet ücretlerini toplar.
+5. Toplam konaklama tutarını hesaplar.
+6. Resepsiyon ödeme türünü seçer.
+7. Check-out işlemi başlatılır.
+8. Konaklama kaydı kapatılır.
+9. Ödeme kaydedilir.
+10. Oda durumu Temizlikte olarak güncellenir.
+11. İşlem başarılı olarak tamamlanır.
+
+**Alternatif Akış:**
+- Ödeme kaydedilemezse tüm işlem geri alınır.
+- Konaklama kapatılamazsa transaction geri alınır.
+- Herhangi bir adım başarısız olursa ROLLBACK uygulanır.
+
+## 5. Yönetici Kullanım Senaryoları
+
+### UC-10: Oda Yönetimi
+
+**Aktör:** Yönetici
+
+**Temel Akış:**
+1. Yönetici oda yönetimi ekranını açar.
+2. Mevcut odaları görüntüler.
+3. Yeni oda ekleyebilir.
+4. Oda bilgilerini güncelleyebilir.
+5. Uygun koşullarda oda kaydını silebilir.
+
+### UC-11: Sezon Fiyatı Yönetimi
+
+**Aktör:** Yönetici
+
+**Temel Akış:**
+1. Yönetici sezon fiyatı ekranını açar.
+2. Oda tipini seçer.
+3. Başlangıç ve bitiş tarihlerini girer.
+4. Gecelik fiyatı belirtir.
+5. Sistem sezon fiyatı kaydını oluşturur veya günceller.
+
+**Alternatif Akış:**
+- Geçersiz tarih aralığı kabul edilmez.
+- Aynı oda tipi için çakışan sezon fiyatı aralıklarına izin verilmez.
+
+### UC-12: Ek Hizmet Yönetimi
+
+**Aktör:** Yönetici
+
+**Temel Akış:**
+1. Yönetici ek hizmet yönetimi ekranını açar.
+2. Yeni hizmet tanımlar veya mevcut hizmetleri listeler.
+3. Hizmet adını ve birim fiyatını girer.
+4. Sistem hizmet kaydını oluşturur veya günceller.
+
+### UC-13: Personel Yönetimi
+
+**Aktör:** Yönetici
+
+**Temel Akış:**
+1. Yönetici personel ekranını açar.
+2. Personel kayıtlarını görüntüler.
+3. Yeni personel ekleyebilir.
+4. Personel bilgilerini güncelleyebilir.
+5. Gerekli durumlarda personelin sistem erişimini pasifleştirebilir.
+
+### UC-14: Doluluk ve Gelir Raporlarını Görüntüleme
+
+**Aktör:** Yönetici
+
+**Temel Akış:**
+1. Yönetici raporlama ekranını açar.
+2. Raporlanacak ayı ve yılı seçer.
+3. Sistem aylık doluluk oranını hesaplar.
+4. Sistem ilgili dönemin gelirini hesaplar.
+5. Sonuçlar yöneticiye sunulur.
+
+## 6. Genel Değerlendirme
+
+Bu dokümanda sistemin üç temel kullanıcı rolü için gerçekleştireceği kullanım senaryoları tanımlanmıştır.
+
+Belirlenen senaryolar, backend API uç noktalarının, frontend ekranlarının ve veritabanı işlemlerinin geliştirilmesinde referans olarak kullanılacaktır.

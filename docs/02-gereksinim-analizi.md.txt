@@ -1,0 +1,142 @@
+# Gereksinim Analizi
+
+## 1. Giriş
+
+Bu doküman, Otel Rezervasyon ve Konaklama Yönetim Sistemi'nin fonksiyonel ve fonksiyonel olmayan gereksinimlerini tanımlamak amacıyla hazırlanmıştır.
+
+Gereksinim analizi, sistemin geliştirilmesi sırasında ihtiyaç duyulacak işlevlerin, kullanıcı yetkilerinin ve sistem özelliklerinin belirlenmesini sağlar.
+
+## 2. Kullanıcı Rolleri
+
+Sistemde üç temel kullanıcı rolü bulunmaktadır.
+
+### 2.1. Misafir (Guest)
+
+Misafirler sistem üzerinden kendi rezervasyon ve konaklama işlemlerini gerçekleştirebilir.
+
+Yetkileri:
+- Sisteme kayıt olabilme.
+- Sisteme giriş ve çıkış yapabilme.
+- Tarih aralığına ve oda tipine göre boş oda arayabilme.
+- Rezervasyon oluşturabilme.
+- Kendi rezervasyonlarını görüntüleyebilme.
+- Kendi rezervasyonlarını iptal edebilme.
+- Geçmiş konaklamalarını görüntüleyebilme.
+
+### 2.2. Resepsiyon Personeli (Receptionist)
+
+Resepsiyon personeli, otelde gerçekleştirilen günlük konaklama işlemlerinden sorumludur.
+
+Yetkileri:
+- Günlük giriş ve çıkış yapacak misafirleri görüntüleyebilme.
+- Misafirlerin check-in işlemlerini gerçekleştirebilme.
+- Misafirlerin check-out işlemlerini gerçekleştirebilme.
+- Konaklamalara ek hizmet ekleyebilme.
+- Konaklama ücretlerini görüntüleyebilme.
+- Ödeme alabilme ve ödeme kaydedebilme.
+
+### 2.3. Yönetici (Administrator)
+
+Yöneticiler sistemin genel yönetiminden ve otel operasyonlarının takibinden sorumludur.
+
+Yetkileri:
+- Oda ekleme, güncelleme ve silme.
+- Oda tiplerini yönetme.
+- Sezon fiyatlarını yönetme.
+- Ek hizmetleri yönetme.
+- Personel kayıtlarını yönetme.
+- Aylık doluluk raporlarını görüntüleme.
+- Gelir raporlarını görüntüleme.
+
+## 3. Fonksiyonel Gereksinimler
+
+Fonksiyonel gereksinimler, sistemin gerçekleştirmesi gereken temel işlevleri tanımlar.
+
+| Gereksinim Kodu | Gereksinim Açıklaması | Kullanıcı |
+|---|---|---|
+| FR-01 | Kullanıcı kayıt işlemini gerçekleştirebilmelidir. | Misafir |
+| FR-02 | Kullanıcı sisteme giriş yapabilmelidir. | Tüm kullanıcılar |
+| FR-03 | Kullanıcı rolüne göre yetkilendirme yapılmalıdır. | Sistem |
+| FR-04 | Misafirler tarih aralığına göre boş oda arayabilmelidir. | Misafir |
+| FR-05 | Misafirler oda tipine göre arama yapabilmelidir. | Misafir |
+| FR-06 | Misafirler rezervasyon oluşturabilmelidir. | Misafir |
+| FR-07 | Misafirler kendi rezervasyonlarını iptal edebilmelidir. | Misafir |
+| FR-08 | Misafirler geçmiş konaklamalarını görüntüleyebilmelidir. | Misafir |
+| FR-09 | Resepsiyon günlük giriş ve çıkış listesini görüntüleyebilmelidir. | Resepsiyon |
+| FR-10 | Resepsiyon check-in işlemi gerçekleştirebilmelidir. | Resepsiyon |
+| FR-11 | Resepsiyon check-out işlemi gerçekleştirebilmelidir. | Resepsiyon |
+| FR-12 | Resepsiyon konaklamaya ek hizmet ekleyebilmelidir. | Resepsiyon |
+| FR-13 | Sistem konaklama ücretini hesaplayabilmelidir. | Sistem |
+| FR-14 | Resepsiyon ödeme kaydedebilmelidir. | Resepsiyon |
+| FR-15 | Yönetici oda bilgilerini yönetebilmelidir. | Yönetici |
+| FR-16 | Yönetici oda tiplerini yönetebilmelidir. | Yönetici |
+| FR-17 | Yönetici sezon fiyatlarını yönetebilmelidir. | Yönetici |
+| FR-18 | Yönetici ek hizmetleri yönetebilmelidir. | Yönetici |
+| FR-19 | Yönetici personel bilgilerini yönetebilmelidir. | Yönetici |
+| FR-20 | Yönetici aylık doluluk raporlarını görüntüleyebilmelidir. | Yönetici |
+| FR-21 | Yönetici gelir raporlarını görüntüleyebilmelidir. | Yönetici |
+| FR-22 | Sistem rezervasyon ve ödeme işlemlerini kayıt altına almalıdır. | Sistem |
+
+## 4. Fonksiyonel Olmayan Gereksinimler
+
+Fonksiyonel olmayan gereksinimler, sistemin çalışma kalitesini ve teknik özelliklerini tanımlar.
+
+### 4.1. Güvenlik
+
+- Kullanıcı parolaları güvenli biçimde hashlenerek saklanmalıdır.
+- Kimlik doğrulama JWT tabanlı olmalıdır.
+- Kullanıcılar yalnızca yetkili oldukları işlemleri gerçekleştirebilmelidir.
+- API uç noktaları gerekli yetkilendirme kontrollerini uygulamalıdır.
+
+### 4.2. Veri Bütünlüğü
+
+- Veritabanında Primary Key ve Foreign Key ilişkileri kullanılmalıdır.
+- Zorunlu alanlar NULL değer kabul etmemelidir.
+- Aynı oda için çakışan rezervasyonlar engellenmelidir.
+- Veritabanı seviyesinde gerekli kısıtlamalar uygulanmalıdır.
+
+### 4.3. Performans
+
+- Sık kullanılan sorgular için indeksleme uygulanmalıdır.
+- Veritabanı sorguları gereksiz veri erişimini önleyecek şekilde tasarlanmalıdır.
+- Oda arama ve rezervasyon işlemleri verimli çalışmalıdır.
+
+### 4.4. Bakım ve Genişletilebilirlik
+
+- Backend katmanlı mimari kullanılarak geliştirilmelidir.
+- İş mantığı, veri erişimi ve API katmanları birbirinden ayrılmalıdır.
+- Kod tekrarından mümkün olduğunca kaçınılmalıdır.
+- Yeni modüllerin sisteme eklenebilmesi kolaylaştırılmalıdır.
+
+### 4.5. Hata Yönetimi
+
+- Sistem beklenmeyen hatalarda anlamlı hata mesajları döndürmelidir.
+- Başarısız veri tabanı işlemlerinde gerekli geri alma mekanizmaları uygulanmalıdır.
+- Hatalar gerektiğinde loglanmalıdır.
+
+### 4.6. Kullanılabilirlik
+
+- Kullanıcı arayüzü anlaşılır ve kolay kullanılabilir olmalıdır.
+- Kullanıcılar rolüne uygun ekranlara erişebilmelidir.
+- İşlem sonuçları kullanıcıya açık şekilde bildirilmelidir.
+
+## 5. Sistem Gereksinimleri
+
+Sistemin geliştirilmesinde aşağıdaki teknolojiler kullanılacaktır:
+
+| Bileşen | Teknoloji |
+|---|---|
+| Programlama Dili | C# |
+| Backend Framework | ASP.NET Core Web API |
+| Veritabanı | PostgreSQL |
+| ORM | Entity Framework Core |
+| Frontend | HTML, CSS, JavaScript |
+| Kimlik Doğrulama | JWT |
+| API Testi | Swagger / Postman |
+| Versiyon Kontrolü | Git / GitHub |
+
+## 6. Gereksinim Analizi Sonucu
+
+Bu analiz sonucunda sistemin kullanıcı rolleri, temel işlevleri ve teknik kalite gereksinimleri belirlenmiştir.
+
+Belirlenen gereksinimler, sonraki aşamalarda gerçekleştirilecek veritabanı tasarımı, ER diyagramı, backend geliştirme ve frontend çalışmalarının temelini oluşturacaktır.

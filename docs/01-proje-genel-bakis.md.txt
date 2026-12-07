@@ -1,0 +1,57 @@
+# Otel Rezervasyon ve Konaklama Yönetim Sistemi
+
+## 1. Proje Tanımı
+
+Otel Rezervasyon ve Konaklama Yönetim Sistemi, bir otelin temel operasyonlarını dijital ortamda yönetmek amacıyla geliştirilecek web tabanlı bir otomasyon sistemidir.
+
+Sistem; odaların, misafirlerin, rezervasyonların, konaklamaların, ödemelerin, ek hizmetlerin ve otel personelinin merkezi bir yapı üzerinden yönetilmesini sağlayacaktır.
+
+## 2. Projenin Amaçları
+
+Projenin temel amaçları şunlardır:
+
+- Otel odalarının ve oda tiplerinin yönetilmesi.
+- Misafirlerin uygun odaları arayabilmesi.
+- Rezervasyon oluşturma ve iptal işlemlerinin gerçekleştirilmesi.
+- Misafir giriş (Check-in) ve çıkış (Check-out) işlemlerinin yönetilmesi.
+- Konaklama ücretlerinin ve ek hizmetlerin hesaplanması.
+- Ödeme işlemlerinin kaydedilmesi.
+- Otel personelinin ve yönetim işlemlerinin takip edilmesi.
+- Aylık doluluk ve gelir raporlarının oluşturulması.
+
+## 3. Kullanılacak Teknolojiler
+
+| Bileşen | Teknoloji |
+|---|---|
+| Backend | C# / ASP.NET Core Web API |
+| Veritabanı | PostgreSQL |
+| ORM | Entity Framework Core |
+| Frontend | HTML, CSS, JavaScript |
+| API Testi | Swagger / Postman |
+| Versiyon Kontrolü | Git / GitHub |
+
+## 4. Kullanıcı Rolleri
+
+Sistemde üç temel kullanıcı rolü bulunacaktır:
+
+- Misafir
+- Resepsiyon Personeli
+- Yönetici
+
+Her kullanıcı rolü, kendisine tanımlanan yetkiler doğrultusunda sistemin ilgili işlevlerine erişebilecektir.
+
+## 5. Projenin Kapsamı
+
+Proje aşağıdaki temel modülleri kapsayacaktır:
+
+- Kullanıcı Yönetimi
+- Misafir Yönetimi
+- Oda ve Oda Tipi Yönetimi
+- Rezervasyon Yönetimi
+- Konaklama Yönetimi
+- Ödeme Yönetimi
+- Ek Hizmet Yönetimi
+- Personel Yönetimi
+- Raporlama
+
+Sistem, ilişkisel veritabanı kullanılarak geliştirilecek ve backend tarafında katmanlı mimari yaklaşımı uygulanacaktır.

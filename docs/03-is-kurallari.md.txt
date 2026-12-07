@@ -1,0 +1,147 @@
+# İş Kuralları
+
+## 1. Giriş
+
+Bu doküman, Otel Rezervasyon ve Konaklama Yönetim Sistemi içerisinde uygulanması gereken temel iş kurallarını tanımlamaktadır.
+
+İş kuralları, sistemin tutarlı çalışmasını, veri bütünlüğünün korunmasını ve otel operasyonlarının belirlenen koşullara uygun şekilde yürütülmesini sağlar.
+
+## 2. Kullanıcı ve Yetkilendirme Kuralları
+
+**BR-01:** Sistemde Misafir, Resepsiyon ve Yönetici olmak üzere üç temel kullanıcı rolü bulunmalıdır.
+
+**BR-02:** Her kullanıcı yalnızca kendi rolüne tanımlanan işlemleri gerçekleştirebilmelidir.
+
+**BR-03:** Misafirler yalnızca kendi rezervasyon ve konaklama bilgilerine erişebilmelidir.
+
+**BR-04:** Resepsiyon personeli misafirlerin giriş, çıkış, ek hizmet ve ödeme işlemlerini gerçekleştirebilmelidir.
+
+**BR-05:** Oda, oda tipi, sezon fiyatı, ek hizmet ve personel yönetimi yalnızca yönetici yetkisine sahip kullanıcılar tarafından gerçekleştirilebilmelidir.
+
+## 3. Oda Yönetimi Kuralları
+
+**BR-06:** Her odanın benzersiz bir oda numarası bulunmalıdır.
+
+**BR-07:** Her oda bir oda tipine bağlı olmalıdır.
+
+**BR-08:** Odalar aşağıdaki durumlardan birinde bulunmalıdır:
+
+- Boş
+- Dolu
+- Temizlikte
+- Bakımda
+
+**BR-09:** Bakımda veya temizlikte olan odalar rezervasyon için uygun kabul edilmemelidir.
+
+**BR-10:** Bir odanın durumu, gerçekleştirilen check-in ve check-out işlemlerine göre güncellenmelidir.
+
+## 4. Rezervasyon Kuralları
+
+**BR-11:** Her rezervasyon bir misafire ve bir odaya bağlı olmalıdır.
+
+**BR-12:** Her rezervasyonda giriş tarihi, çıkış tarihi ve kişi sayısı belirtilmelidir.
+
+**BR-13:** Rezervasyonun çıkış tarihi, giriş tarihinden sonra olmalıdır.
+
+**BR-14:** Aynı oda için tarihleri çakışan birden fazla aktif rezervasyon oluşturulamamalıdır.
+
+**BR-15:** Rezervasyon tarihleri arasındaki çakışma kontrolü yalnızca uygulama seviyesinde değil, veritabanı seviyesinde de uygulanmalıdır.
+
+**BR-16:** Bir rezervasyonun çıkış tarihi, başka bir rezervasyonun giriş tarihi ile aynı olabilir. Çıkış günü yeni misafirin giriş yapmasına izin verilmelidir.
+
+**BR-17:** İptal edilmiş rezervasyonlar, oda uygunluğu kontrolünde aktif rezervasyon olarak değerlendirilmemelidir.
+
+**BR-18:** Rezervasyon aşağıdaki durumlardan birinde bulunmalıdır:
+
+- Beklemede
+- Onaylı
+- İptal
+- Tamamlandı
+
+## 5. Konaklama Kuralları
+
+**BR-19:** Konaklama işlemi mevcut bir rezervasyona bağlı olarak oluşturulmalıdır.
+
+**BR-20:** Check-in işlemi gerçekleştirildiğinde ilgili odanın durumu Dolu olarak güncellenmelidir.
+
+**BR-21:** Check-out işlemi gerçekleştirildiğinde ilgili odanın durumu Temizlikte olarak güncellenmelidir.
+
+**BR-22:** Check-in ve check-out işlemlerini gerçekleştiren personelin bilgileri kayıt altına alınmalıdır.
+
+**BR-23:** Check-out işlemi tamamlandığında konaklama kaydı kapatılmalıdır.
+
+## 6. Fiyatlandırma Kuralları
+
+**BR-24:** Oda fiyatları oda tipine göre belirlenmelidir.
+
+**BR-25:** Oda fiyatları sezonlara göre değişebilmelidir.
+
+**BR-26:** Her sezon fiyatı bir oda tipine, başlangıç tarihine, bitiş tarihine ve gecelik ücret bilgisine bağlı olmalıdır.
+
+**BR-27:** Konaklama ücretinin hesaplanmasında her gece için ilgili tarihin sezon fiyatı kullanılmalıdır.
+
+**BR-28:** Birden fazla sezona yayılan konaklamalarda her gece kendi sezon fiyatı üzerinden hesaplanmalıdır.
+
+**BR-29:** Konaklamanın toplam oda ücreti, konaklanan gecelerin fiyatlarının toplamından oluşmalıdır.
+
+## 7. Ek Hizmet Kuralları
+
+**BR-30:** Ek hizmetler sistemde önceden tanımlanmış olmalıdır.
+
+**BR-31:** Her ek hizmetin bir adı ve birim fiyatı bulunmalıdır.
+
+**BR-32:** Ek hizmetler aktif bir konaklama kaydına eklenebilmelidir.
+
+**BR-33:** Konaklama sırasında alınan her ek hizmet için hizmet türü, adet ve tarih bilgisi kaydedilmelidir.
+
+**BR-34:** Ek hizmetlerin toplam tutarı, hizmet birim fiyatı ile alınan adet çarpılarak hesaplanmalıdır.
+
+**BR-35:** Ek hizmet ücretleri konaklamanın toplam hesabına dahil edilmelidir.
+
+## 8. Ödeme Kuralları
+
+**BR-36:** Her ödeme bir konaklama kaydına bağlı olmalıdır.
+
+**BR-37:** Ödeme işlemlerinde tutar, ödeme türü ve tarih bilgileri kaydedilmelidir.
+
+**BR-38:** Desteklenen ödeme türleri Nakit ve Kart olmalıdır.
+
+**BR-39:** Check-out sırasında konaklama ücreti ve ek hizmet ücretleri dikkate alınarak toplam borç hesaplanmalıdır.
+
+## 9. Transaction ve Veri Bütünlüğü Kuralları
+
+**BR-40:** Check-out işlemi tek bir veritabanı transaction'ı içerisinde gerçekleştirilmelidir.
+
+**BR-41:** Check-out transaction'ı içerisinde aşağıdaki işlemler gerçekleştirilmelidir:
+
+1. Konaklama kaydının kapatılması.
+2. Ödeme kaydının oluşturulması.
+3. İlgili odanın durumunun Temizlikte olarak güncellenmesi.
+
+**BR-42:** Bu işlemlerden herhangi biri başarısız olursa transaction geri alınmalıdır (ROLLBACK).
+
+**BR-43:** Tüm işlemler başarıyla tamamlandığında transaction onaylanmalıdır (COMMIT).
+
+## 10. İşlem Geçmişi Kuralları
+
+**BR-44:** Rezervasyon ve ödeme tablolarındaki değişiklikler işlem geçmişine kaydedilmelidir.
+
+**BR-45:** İşlem geçmişi IslemLog tablosunda tutulmalıdır.
+
+**BR-46:** İşlem geçmişinde değişikliğin gerçekleştiği tablo ve işlem tarihi bilgileri bulunmalıdır.
+
+**BR-47:** IslemLog kayıtları ilgili veritabanı tetikleyicileri (TRIGGER) tarafından oluşturulmalıdır.
+
+## 11. Temizlik Kuralları
+
+**BR-48:** Oda temizliği ile ilgili işlemler TemizlikKaydi tablosunda tutulmalıdır.
+
+**BR-49:** Temizlik kayıtlarında oda, personel, tarih ve durum bilgileri bulunmalıdır.
+
+**BR-50:** Check-out sonrasında oda temizlik sürecine alınmalıdır.
+
+## 12. Genel Değerlendirme
+
+Bu dokümanda tanımlanan iş kuralları, sistemin işleyişini ve veri bütünlüğünü belirleyen temel koşullardır.
+
+Belirlenen kurallar, veritabanı tasarımında kullanılacak kısıtlamaların, tetikleyicilerin, saklı prosedürlerin ve transaction işlemlerinin geliştirilmesine temel oluşturacaktır.
